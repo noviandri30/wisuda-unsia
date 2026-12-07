@@ -1,0 +1,17 @@
+# Paket unduhan & berkas sementara
+*.zip
+wisuda-unsia-ke6-prototype.html
+
+# Pengaturan lokal editor / Claude
+.claude/
+.vscode/
+.idea/
+
+# Sistem
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+__pycache__/
+node_modules/
+.env

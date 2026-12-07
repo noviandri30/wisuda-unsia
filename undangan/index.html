@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id" data-tema="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Undangan Wisuda Universitas Siber Asia</title>
+  <meta name="description" content="Undangan digital Wisuda ke-6 Universitas Siber Asia, Periode I Tahun Akademik 2025/2026 — Sabtu, 23 Januari 2027, The Krakatau Grand Ballroom TMII.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#060914">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Undangan Wisuda ke-6 Universitas Siber Asia">
+  <meta property="og:description" content="Sabtu, 23 Januari 2027 · The Krakatau Grand Ballroom, TMII Jakarta">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/undangan.css?v=20261203d">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+
+  <!-- Pemilih tema -->
+  <div class="themer" id="themer">
+    <button type="button" class="themer-btn" id="themerBtn" aria-expanded="false" aria-controls="themerMenu" aria-label="Ganti tema"><span data-i="palette"></span></button>
+    <div class="themer-menu" id="themerMenu" role="menu">
+      <button type="button" role="menuitemradio" data-t="1"><i class="sw sw1"></i><span><b>Navy Royale</b><small>Gerbang terbuka</small></span></button>
+      <button type="button" role="menuitemradio" data-t="2"><i class="sw sw2"></i><span><b>Emerald Mahkota</b><small>Amplop bersegel</small></span></button>
+      <button type="button" role="menuitemradio" data-t="3"><i class="sw sw3"></i><span><b>Burgundy Prestise</b><small>Tirai panggung</small></span></button>
+    </div>
+  </div>
+
+  <!-- Sampul -->
+  <section class="cover" id="cover" aria-label="Sampul undangan">
+    <div class="leaf leaf-l" aria-hidden="true"></div>
+    <div class="leaf leaf-r" aria-hidden="true"></div>
+    <div class="flap" aria-hidden="true"></div>
+    <div class="cover-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+    <div class="cover-inner">
+      <span class="medal" id="cvMedal"><i class="medal-orbit" aria-hidden="true"></i><span class="medal-face"><img src="assets/img/logo-unsia.jpg" alt="Logo Universitas Siber Asia" width="187" height="148"></span></span>
+      <p class="eyebrow">Universitas Siber Asia</p>
+      <h1 class="gold-text">Wisuda <span id="cvRoman">VI</span></h1>
+      <p class="sub" id="cvPeriode"></p>
+      <div class="to-box">
+        <p class="to" id="cvToLabel">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <p class="who" id="cvWho"></p>
+        <p id="cvType"></p>
+        <p class="from" id="cvFrom" hidden></p>
+      </div>
+      <p class="cv-date"><span id="cvHari"></span><i></i><span id="cvTgl"></span></p>
+      <button class="btn btn-gold open" id="openBtn" type="button">Buka Undangan <span data-i="arrowDown"></span></button>
+    </div>
+    <button class="seal" id="seal" type="button" tabindex="-1" aria-hidden="true"><img src="assets/img/logo-unsia.jpg" alt=""></button>
+  </section>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="sec hero" id="undangan">
+        <span class="medal rv"><i class="medal-orbit" aria-hidden="true"></i><span class="medal-face"><img src="assets/img/logo-unsia.jpg" alt="" width="187" height="148"></span></span>
+        <p class="eyebrow rv">Undangan Wisuda</p>
+        <h2 class="big gold-text rv">Wisuda <span id="hRoman">VI</span></h2>
+        <p class="periode rv" id="hPeriode"></p>
+        <p class="tema rv"><b id="hTema"></b><span id="hSub"></span></p>
+        <div class="ornament rv" aria-hidden="true"><span></span><i></i><span></span></div>
+        <div class="greet rv">
+          <p class="dear" id="gDear">Kepada Yth.</p>
+          <p class="name" id="gName"></p>
+          <p id="gType"></p>
+          <p class="msg" id="gMsg"></p>
+          <p class="sign" id="gSign" hidden></p>
+        </div>
+        <p class="demo rv" id="demoNote" hidden><span class="badge-soon">Contoh tampilan</span> Buat undangan atas nama penerima lewat <a href="generator.html">Generator Panitia</a> atau <a href="mahasiswa.html">Generator Mahasiswa</a>.</p>
+      </section>
+
+      <section class="sec" id="acara">
+        <p class="eyebrow center rv">Waktu & Tempat</p>
+        <h3 class="title rv">Rincian <em>Upacara</em></h3>
+        <div class="card rv">
+          <ul class="detail">
+            <li><span class="d-ico" data-i="calendar"></span><div><small>Hari / Tanggal</small><b id="dTanggal"></b></div></li>
+            <li><span class="d-ico" data-i="clock"></span><div><small>Pukul</small><b id="dJam"></b><span class="sm" id="dJamSm"></span></div></li>
+            <li><span class="d-ico" data-i="broadcast"></span><div><small>Pelaksanaan</small><b id="dMode"></b><span class="sm" id="dModeSm"></span></div></li>
+          </ul>
+          <div class="cd" role="timer" aria-label="Hitung mundur menuju acara">
+            <div><b id="cdD">00</b><small>Hari</small></div><div><b id="cdH">00</b><small>Jam</small></div>
+            <div><b id="cdM">00</b><small>Menit</small></div><div><b id="cdS">00</b><small>Detik</small></div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-gold" id="calGoogle" href="#" target="_blank" rel="noopener"><span data-i="calAdd"></span>Tambahkan ke Kalender</a>
+            <button class="btn btn-ghost" id="calIcs" type="button"><span data-i="download"></span>File .ics</button>
+          </div>
+        </div>
+        <ol class="flow" id="flow"></ol>
+        <div class="card note rv" id="noteStream" hidden><span class="d-ico" data-i="info"></span><p id="noteStreamText"></p></div>
+      </section>
+
+      <section class="sec" id="tokoh">
+        <p class="eyebrow center rv">Kehormatan</p>
+        <h3 class="title rv">Narasumber <em>Kehormatan</em></h3>
+        <div class="people" id="people"></div>
+      </section>
+
+      <section class="sec" id="lokasi">
+        <p class="eyebrow center rv">Lokasi</p>
+        <h3 class="title rv" id="lTitle"></h3>
+        <p class="addr rv" id="lAddr"></p>
+        <div class="map rv"><iframe id="mapFrame" title="Peta lokasi acara" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="actions center-a rv"><a class="btn btn-gold" id="mapBtn" href="#" target="_blank" rel="noopener"><span data-i="nav"></span>Buka di Google Maps</a></div>
+        <div class="pass rv" id="passBlock">
+          <div class="pass-in">
+            <div class="pass-top"><span class="t">Tiket Kehadiran</span><span class="pill" id="pType"></span></div>
+            <div class="pass-body">
+              <div class="qr" id="qr"></div>
+              <dl>
+                <div><dt>Nama</dt><dd id="pName"></dd></div>
+                <div><dt id="pKodeLabel">Kode</dt><dd id="pKode"></dd></div>
+                <div><dt>Periode</dt><dd id="pPer"></dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="rsvp">
+        <p class="eyebrow center rv">Konfirmasi</p>
+        <h3 class="title rv">Buku Tamu <em>& RSVP</em></h3>
+        <form class="card form rv" id="rsvpForm" novalidate>
+          <div class="field"><label for="rNama">Nama</label><input id="rNama" maxlength="60" required></div>
+          <div class="field"><span class="lbl">Kehadiran</span>
+            <div class="choice" role="radiogroup" aria-label="Kehadiran">
+              <label><input type="radio" name="hadir" value="Hadir" checked><span>Hadir</span></label>
+              <label><input type="radio" name="hadir" value="Tidak hadir"><span>Berhalangan</span></label>
+              <label><input type="radio" name="hadir" value="Masih ragu"><span>Masih ragu</span></label>
+            </div>
+          </div>
+          <div class="akom" id="akomBox" hidden>
+            <p class="akom-title"><span data-i="home"></span>Akomodasi Tamu VVIP</p>
+            <div class="field"><span class="lbl">Memerlukan penginapan?</span>
+              <div class="choice" role="radiogroup" aria-label="Memerlukan penginapan">
+                <label><input type="radio" name="inap" value="Ya"><span>Ya, perlu</span></label>
+                <label><input type="radio" name="inap" value="Tidak" checked><span>Tidak perlu</span></label>
+              </div>
+            </div>
+            <div class="field" id="inapJmlBox" hidden><label for="inapJml">Penginapan untuk berapa orang?</label>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Kurangi">−</button><input id="inapJml" type="number" inputmode="numeric" min="1" max="10" value="1"><button type="button" data-step="1" aria-label="Tambah">+</button></div>
+            </div>
+          </div>
+          <div class="field"><label for="rPesan">Ucapan & doa</label><textarea id="rPesan" maxlength="220" placeholder="Tulis ucapan selamat…"></textarea></div>
+          <button class="btn btn-gold" type="submit"><span data-i="chat"></span>Kirim Konfirmasi Kehadiran</button>
+          <p class="hint" id="rsvpNote"></p>
+        </form>
+        <ul class="wishes" id="wishes"></ul>
+        <div class="actions center-a rv">
+          <button class="btn btn-ghost" id="copyBtn" type="button"><span data-i="link"></span>Salin Tautan Undangan</button>
+          <a class="btn btn-ghost" id="infoBtn" href="#" target="_blank" rel="noopener"><span data-i="info"></span>Pusat Informasi</a>
+        </div>
+      </section>
+
+      <footer class="foot rv">
+        <span class="medal"><span class="medal-face"><img src="assets/img/logo-unsia.jpg" alt="" width="187" height="148" loading="lazy"></span></span>
+        <p>Universitas Siber Asia<br><span id="ftPeriode"></span></p>
+      </footer>
+    </div>
+  </main>
+
+  <nav class="dock" id="dock" aria-label="Menu undangan">
+    <a href="#undangan"><span data-i="mail"></span><b>Undangan</b></a>
+    <a href="#acara"><span data-i="calendar"></span><b>Acara</b></a>
+    <a href="#tokoh"><span data-i="users"></span><b>Tokoh</b></a>
+    <a href="#lokasi"><span data-i="pin"></span><b>Lokasi</b></a>
+    <a href="#rsvp"><span data-i="chat"></span><b>RSVP</b></a>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="assets/js/config.js?v=20261203a"></script>
+  <script src="assets/js/common.js?v=20261203a"></script>
+  <script src="assets/js/undangan.js?v=20261203d"></script>
+  <script src="../switch/switch.js?v=20261203a"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id" data-tema="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Generator Undangan Formal · Wisuda UNSIA</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/undangan.css?v=20261203a">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap gen">
+    <div class="gen-top">
+      <span class="medal"><span class="medal-face"><img src="assets/img/logo-unsia.jpg" alt="Logo UNSIA" width="187" height="148"></span></span>
+      <div><b>UNSIA</b><small>Panel Panitia · Undangan Formal</small></div>
+    </div>
+    <h1>Undangan <span class="gold-text">VIP / VVIP</span></h1>
+    <p class="lead">Satu undangan yang sama; admin tinggal memilih jenis tamunya. Tamu VVIP mendapat isian akomodasi pada konfirmasi kehadiran.</p>
+
+    <div class="card form">
+      <div class="field"><span class="lbl">Jenis tamu</span>
+        <div class="seg" id="typeSeg" role="group" style="margin-bottom:0">
+          <button type="button" data-v="VIP" aria-pressed="true">VIP</button>
+          <button type="button" data-v="VVIP" aria-pressed="false">VVIP</button>
+          <button type="button" data-v="Undangan" aria-pressed="false">Formal</button>
+        </div>
+      </div>
+      <div class="field"><span class="lbl">Tema desain</span><div class="themes" id="themes"></div></div>
+      <div class="field"><label for="periode">Periode wisuda</label><input id="periode" type="number" min="1" max="12" value="6"></div>
+    </div>
+
+    <div class="seg" style="margin-top:22px" role="tablist">
+      <button type="button" role="tab" id="tabOne" aria-selected="true">Satu Tamu</button>
+      <button type="button" role="tab" id="tabBulk" aria-selected="false">Banyak Sekaligus</button>
+    </div>
+
+    <section id="paneOne">
+      <form class="card form" id="oneForm" autocomplete="off">
+        <div class="field"><label for="fNama">Nama tamu (dengan gelar)</label><input id="fNama" maxlength="80" placeholder="mis. Bapak Dr. Budi Santoso, S.H., M.H."></div>
+        <div class="field"><label for="fKode">Kode undangan (opsional)</label><input id="fKode" maxlength="30"></div>
+        <button class="btn btn-gold" type="submit">Buat Undangan</button>
+      </form>
+      <div class="card result" id="oneResult" hidden>
+        <div class="preview"><div class="qr" id="oneQr"></div>
+          <div class="field"><span class="lbl">Tautan undangan</span>
+            <div class="linkbox field"><input id="oneLink" readonly aria-label="Tautan undangan"><button class="btn btn-ghost" id="oneCopy" type="button">Salin</button></div>
+            <div class="actions"><a class="btn btn-gold" id="oneOpen" target="_blank" rel="noopener" href="#">Buka Pratinjau</a><button class="btn btn-ghost" id="oneShare" type="button">Kirim via WhatsApp</button></div>
+          </div></div>
+      </div>
+    </section>
+
+    <section id="paneBulk" hidden>
+      <div class="card form">
+        <div class="field"><label for="bulkText">Daftar tamu (1 baris = 1 orang)</label>
+          <textarea id="bulkText" style="min-height:160px" placeholder="Nama; Jenis (VVIP/VIP/Undangan, opsional); Kode (opsional)&#10;Bapak Budi Santoso, S.H.; VVIP; A-001&#10;Ibu Siti Aminah, M.Pd.; VIP"></textarea></div>
+        <button class="btn btn-gold" id="bulkGo" type="button">Buat Semua Tautan</button>
+      </div>
+      <div id="bulkResult" hidden style="margin-top:18px">
+        <div class="actions" style="margin:0 0 14px"><button class="btn btn-ghost" id="bulkCsv" type="button">Unduh CSV</button><button class="btn btn-ghost" id="bulkAll" type="button">Salin Semua</button></div>
+        <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nama</th><th>Jenis</th><th>Tautan</th></tr></thead><tbody id="bulkBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <p class="hint" style="margin-top:30px">Prototype: data tamu hanya ada di dalam tautan, tidak disimpan di server. <a href="mahasiswa.html" style="text-decoration:underline">Generator Mahasiswa →</a></p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="assets/js/config.js?v=20261203a"></script>
+  <script src="assets/js/common.js?v=20261203a"></script>
+  <script src="assets/js/generator.js?v=20261203a"></script>
+  <script src="../switch/switch.js?v=20261203a"></script>
+</body>
+</html>
