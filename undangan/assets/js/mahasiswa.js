@@ -19,7 +19,7 @@
   // Ingat data wisudawan di perangkat ini agar mudah mengundang tamu berikutnya
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (s) { $("#mNama").value = s.n || ""; $("#mProdi").value = s.p || ""; $("#mWa").value = s.w || ""; }
+    if (s) { $("#mNama").value = s.n || ""; $("#mProdi").value = s.p || ""; }
   } catch (_) { /* abaikan */ }
 
   let edited = false;
@@ -32,20 +32,20 @@
   $("#mhsForm").addEventListener("input", (e) => { const f = e.target.closest(".field"); if (f) f.classList.remove("bad"); });
   $("#mhsForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const n = clean($("#mNama").value, 60), p = $("#mProdi").value, t = clean($("#mTamu").value, 80), w = U.wa($("#mWa").value);
-    const bad = [["#mNama", !n], ["#mProdi", !p], ["#mWa", !w], ["#mTamu", !t]];
+    const n = clean($("#mNama").value, 60), p = $("#mProdi").value, t = clean($("#mTamu").value, 80);
+    const bad = [["#mNama", !n], ["#mProdi", !p], ["#mTamu", !t]];
     bad.forEach(([s, b]) => $(s).closest(".field").classList.toggle("bad", b));
     const first = bad.find((x) => x[1]);
-    if (first) { $(first[0]).focus(); U.toast(first[0] === "#mWa" ? "Nomor WhatsApp belum valid." : "Lengkapi isian yang ditandai."); return; }
-    const url = base + "?" + new URLSearchParams({ to: t, from: n, prodi: p, wa: w, periode, tema: tema() }).toString();
+    if (first) { $(first[0]).focus(); U.toast("Lengkapi isian yang ditandai."); return; }
+    const url = base + "?" + new URLSearchParams({ to: t, from: n, prodi: p, periode, tema: tema() }).toString();
     $("#mLink").value = url;
     $("#mOpen").href = url;
     $("#mResult").hidden = false;
     $("#mResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    try { localStorage.setItem(KEY, JSON.stringify({ n, p, w: $("#mWa").value })); } catch (_) { /* abaikan */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ n, p })); } catch (_) { /* abaikan */ }
   });
   // Perubahan isian membuat tautan lama tidak berlaku
-  ["#mNama", "#mProdi", "#mWa", "#mTamu"].forEach((s) => $(s).addEventListener("input", () => { $("#mResult").hidden = true; }));
+  ["#mNama", "#mProdi", "#mTamu"].forEach((s) => $(s).addEventListener("input", () => { $("#mResult").hidden = true; }));
   $("#themes").addEventListener("change", () => { $("#mResult").hidden = true; });
 
   $("#mCopy").addEventListener("click", async () => U.toast((await U.copy($("#mLink").value)) ? "Tautan disalin." : "Gagal menyalin."));

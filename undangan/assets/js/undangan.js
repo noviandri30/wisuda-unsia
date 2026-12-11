@@ -29,6 +29,7 @@
   document.documentElement.classList.add("js");
   document.title = `Undangan Wisuda ${roman} · ${to || "Universitas Siber Asia"}`;
   U.icons();
+  if (isMhs) document.documentElement.classList.add("is-mhs");
   U.dust($("#dust"));
 
   /* ---------- Tema ---------- */

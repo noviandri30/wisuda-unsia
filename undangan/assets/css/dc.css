@@ -50,3 +50,7 @@ main, .gen { position: relative; z-index: 1; }
 
 /* Logo versi putih untuk latar gelap: tanpa bidang latar */
 .medal, .medal-lg, .medal-xl, .medal-pl, .brand:hover .medal { background: transparent !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+
+/* Undangan mahasiswa: tanpa Buku Tamu & RSVP */
+html.is-mhs #rsvp > .eyebrow, html.is-mhs #rsvp > .title, html.is-mhs #rsvpForm, html.is-mhs #wishes, html.is-mhs .dock a[href="#rsvp"] { display: none !important; }
+html.is-mhs .dock { grid-template-columns: repeat(4, 1fr); }
