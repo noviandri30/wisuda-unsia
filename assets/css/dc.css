@@ -93,3 +93,8 @@ body { background: radial-gradient(ellipse 120% 70% at 50% 0%, #0B3A63 0%, #082B
 .medal, .medal-lg, .medal-xl, .medal-pl, .brand:hover .medal { background: transparent !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 .pl-inner .medal { --s: 92px; border-radius: 0 !important; }
 .pl-inner .medal-face img { height: 86px !important; }
+
+/* Logo hanya di header: sedikit diperbesar */
+.nav .medal { --s: 38px; }
+.hero-inner > .hero-pre { margin-top: 0; }
+@media (max-width: 640px) { .nav .medal { --s: 32px !important; } }
