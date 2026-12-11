@@ -220,7 +220,7 @@
     const c = $("#confetti");
     if (!c || reduce) return { burst() {} };
     const ctx = c.getContext("2d");
-    const colors = ["#f3dfa2", "#d4af37", "#b8902c", "#fff6d8", "#ffffff", "#e6c77a"];
+    const colors = ["#FFE27A", "#F5C51B", "#F5C51B", "#fff6d8", "#ffffff", "#F5C51B"];
     let pieces = [];
     let raf = null;
     let dpr = 1;
@@ -353,7 +353,7 @@
     function draw(once) {
       ctx.clearRect(0, 0, w, h);
       ctx.shadowBlur = 8;
-      ctx.shadowColor = "rgba(212,175,55,.85)";
+      ctx.shadowColor = "rgba(24,182,210,.85)";
       for (const p of parts) {
         if (!once) {
           p.x += p.vx;
@@ -364,7 +364,7 @@
         const al = p.a * (0.55 + 0.45 * Math.sin(p.t));
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(240,212,140,${al.toFixed(3)})`;
+        ctx.fillStyle = `rgba(24,182,210,${al.toFixed(3)})`;
         ctx.fill();
       }
     }

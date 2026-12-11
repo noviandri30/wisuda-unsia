@@ -1,25 +1,25 @@
 /* Undangan Wisuda UNSIA — 3 tema: data-tema="1" Navy, "2" Emerald, "3" Burgundy */
 :root, html[data-tema="1"] {
-  --bg: #060914; --bg-2: #0d1636; --bg-3: #182452; --panel: #101a3c; --panel-2: #090e22;
-  --gold: #d4af37; --gold-l: #f3dfa2; --rgb: 212, 175, 55; --glow: rgba(27, 42, 92, .7);
-  --grad-gold: linear-gradient(135deg, #fff8e1 0%, #f8e7b0 30%, #ecd283 52%, #fbefc6 72%, #f1da94 88%, #fff8e1 100%);
+  --bg: #082B4C; --bg-2: #0A3358; --bg-3: #0B5685; --panel: #0C3A62; --panel-2: #082B4C;
+  --gold: #F5C51B; --gold-l: #FFE27A; --rgb: 24, 182, 210; --glow: rgba(11, 86, 133, .7);
+  --grad-gold: linear-gradient(135deg, #F5C51B 0%, #FFD84A 55%, #F5C51B 100%);
 }
 html[data-tema="2"] {
-  --bg: #04130f; --bg-2: #0a2a21; --bg-3: #124336; --panel: #0d3228; --panel-2: #061a14;
-  --gold: #d9bd7a; --gold-l: #f6e8c2; --rgb: 217, 189, 122; --glow: rgba(20, 96, 74, .65);
-  --grad-gold: linear-gradient(135deg, #fffaec 0%, #f5e6bd 30%, #e6d09a 52%, #faefd0 72%, #ecd9a8 88%, #fffaec 100%);
+  --bg: #06395C; --bg-2: #08486F; --bg-3: #0B5685; --panel: #0A4A76; --panel-2: #073557;
+  --gold: #F5C51B; --gold-l: #FFE27A; --rgb: 24, 182, 210; --glow: rgba(20, 96, 74, .65);
+  --grad-gold: linear-gradient(135deg, #F5C51B 0%, #FFD84A 55%, #F5C51B 100%);
 }
 html[data-tema="3"] {
-  --bg: #16050b; --bg-2: #34101c; --bg-3: #531a2b; --panel: #3a1120; --panel-2: #1f0810;
-  --gold: #dea487; --gold-l: #fadccb; --rgb: 222, 164, 135; --glow: rgba(122, 30, 55, .65);
-  --grad-gold: linear-gradient(135deg, #fff3ec 0%, #fbd9c6 30%, #f0bfa4 52%, #fde4d6 72%, #f4cab3 88%, #fff3ec 100%);
+  --bg: #05303D; --bg-2: #0A4752; --bg-3: #126B73; --panel: #0C525C; --panel-2: #063540;
+  --gold: #F5C51B; --gold-l: #FFE27A; --rgb: 38, 174, 181; --glow: rgba(122, 30, 55, .65);
+  --grad-gold: linear-gradient(135deg, #F5C51B 0%, #FFD84A 55%, #F5C51B 100%);
 }
 :root {
   --line: rgba(var(--rgb), .18); --line-strong: rgba(var(--rgb), .42);
-  --ivory: #f9f4e8; --text: #e9e4da; --muted: #b3b2bd; --ink: #1d1307;
-  --f-display: "Cormorant Garamond", "Times New Roman", serif;
-  --f-caps: "Cinzel", "Times New Roman", serif;
-  --f-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ivory: #F5F8FB; --text: #E3ECF4; --muted: #B4CADD; --ink: #082B4C;
+  --f-display: "Montserrat", "Poppins", Arial, sans-serif;
+  --f-caps: "Montserrat", "Poppins", Arial, sans-serif;
+  --f-body: "Inter", Aptos, Arial, sans-serif;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -116,7 +116,7 @@ html[data-tema="2"] .cover.is-open .leaf, html[data-tema="2"] .cover.is-open { }
 html[data-tema="2"] .cover.is-open .leaf { transform: translateY(101%); }
 
 /* Tema 3: tirai panggung */
-html[data-tema="3"] .leaf { background: repeating-linear-gradient(90deg, #2a0a14 0 3.5%, #5b1a2c 7%, #3a101d 10.5%, #2a0a14 14%); transition: transform 1.6s cubic-bezier(.65, 0, .25, 1) .3s; box-shadow: inset 0 -60px 80px rgba(0, 0, 0, .55); }
+html[data-tema="3"] .leaf { background: repeating-linear-gradient(90deg, #063540 0 3.5%, #17808A 7%, #0C525C 10.5%, #063540 14%); transition: transform 1.6s cubic-bezier(.65, 0, .25, 1) .3s; box-shadow: inset 0 -60px 80px rgba(0, 0, 0, .55); }
 html[data-tema="3"] .leaf::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, transparent, rgba(0, 0, 0, .65)); }
 html[data-tema="3"] .leaf-l { transform-origin: left; } html[data-tema="3"] .leaf-r { transform-origin: right; }
 html[data-tema="3"] .cover.is-open .leaf { transform: scaleX(.02) skewY(2deg); }
@@ -133,7 +133,7 @@ html[data-tema="3"] .cover-inner { background: radial-gradient(ellipse at 50% 38
 .themer-menu b { display: block; font-size: .86rem; color: var(--ivory); line-height: 1.3; }
 .themer-menu small { font-size: .72rem; color: var(--muted); }
 .sw { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; border: 2px solid #fff3; }
-.sw1 { background: linear-gradient(135deg, #182452 50%, #d4af37 50%); } .sw2 { background: linear-gradient(135deg, #124336 50%, #d9bd7a 50%); } .sw3 { background: linear-gradient(135deg, #531a2b 50%, #dea487 50%); }
+.sw1 { background: linear-gradient(135deg, #0B5685 50%, #F5C51B 50%); } .sw2 { background: linear-gradient(135deg, #0B5685 50%, #F5C51B 50%); } .sw3 { background: linear-gradient(135deg, #126B73 50%, #F5C51B 50%); }
 .themer-menu button[aria-checked="true"] .sw { border-color: #fff; }
 
 /* ---------- Isi ---------- */
@@ -293,7 +293,7 @@ td .btn { padding: 6px 14px; font-size: .78rem; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; } .js .rv { opacity: 1; transform: none; } }
 
 /* Kontras tulisan di atas emas */
-.btn-gold, .tag, .seg button[aria-pressed="true"], .seg button[aria-selected="true"], .choice input:checked + span, .dock a.on { color: #17100a; font-weight: 700; text-shadow: none; }
+.btn-gold, .tag, .seg button[aria-pressed="true"], .seg button[aria-selected="true"], .choice input:checked + span, .dock a.on { color: #082B4C; font-weight: 700; text-shadow: none; }
 .tag.is-soft { color: var(--gold-l); }
 .btn-gold::after { opacity: .5; }
 /* Akomodasi VVIP */

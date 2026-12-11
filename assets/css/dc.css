@@ -1,0 +1,40 @@
+
+/* =====  Design Manual Wisuda ke-6: Digital Constellation  ===== */
+h1, h2, h3, h4, em, blockquote, .gold-text, .hero-word, .big { font-style: normal !important; }
+/* Logo resmi: bidang putih tenang, tanpa glow, bayangan, outline, orbit, atau efek apa pun */
+.medal, .medal-lg, .medal-xl, .medal-pl, .brand:hover .medal {
+  width: auto !important; height: auto !important; display: inline-block; flex-shrink: 0;
+  background: #fff !important; border-radius: 10px !important; box-shadow: none !important; filter: none !important;
+  padding: calc(var(--s) * .16) calc(var(--s) * .3) !important; transform: none;
+}
+.medal-face { width: auto !important; height: var(--s) !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+.medal-face { display: block !important; line-height: 0; }
+.medal-face img { width: auto !important; height: var(--s) !important; max-width: none; mix-blend-mode: normal !important; }
+.medal-face::after, .medal-orbit { display: none !important; }
+.gold-text, .section-title em, .cta-band h2 em, .title em { animation: none !important; background: none !important; -webkit-background-clip: initial; background-clip: initial; color: #F5C51B !important; filter: none !important; }
+#dc-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#dc-sphere { position: absolute; left: 50%; top: 50%; width: min(760px, 130vw); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; opacity: .38; z-index: 0;
+  -webkit-mask-image: radial-gradient(circle, transparent 22%, #000 52%); mask-image: radial-gradient(circle, transparent 22%, #000 52%); }
+
+.medal { --s: 30px; } .medal-lg { --s: 64px; } .medal-xl { --s: 64px; } .medal-pl { --s: 56px; } .f-brand .medal { --s: 36px; }
+.brand-text strong { display: none; }
+.hero-particles, .hero-rays, .cap, .hero-numeral, .hero-spot { display: none !important; }
+main, .footer { position: relative; z-index: 1; }
+.hero-word { text-transform: uppercase; font-weight: 800 !important; font-size: clamp(3rem, 11vw, 7.6rem) !important; letter-spacing: .01em; filter: none !important; line-height: 1.05; }
+.js .is-loaded .hero-word .ch, .hero-word .ch { background: none !important; color: #F5F8FB !important; }
+.js .is-loaded .hero-word .ch { animation: chIn 1.25s var(--ease) forwards !important; animation-delay: calc(var(--i) * 85ms + .3s) !important; }
+.hero-sub { color: #F5C51B; font-weight: 700; }
+.hero-konsep { margin: 22px 0 0; font-family: var(--f-caps); font-weight: 600; color: #18B6D2; font-size: clamp(.86rem, 2vw, 1.05rem); }
+.hero-periode { margin-top: 8px; }
+.hero-tagline strong { font-weight: 700; font-style: normal; font-size: 1.12em; }
+.section-title, .cta-band h2 { font-weight: 700; }
+.section-title { font-size: clamp(1.8rem, 4vw, 3rem); } .cta-band h2 { font-size: clamp(1.8rem, 5vw, 3.6rem); }
+.btn-gold { background: #F5C51B; box-shadow: none; } .btn-gold::after { display: none; }
+.cd-unit { isolation: isolate; }
+.cd-unit::after { content: ""; position: absolute; inset: -9px -16px; border: 1px solid rgba(24, 182, 210, .4); border-radius: 50%; transform: rotate(-18deg); pointer-events: none; z-index: -1; }
+.pl-inner { width: auto; height: auto; min-width: 260px; min-height: 120px; }
+.pl-inner::before, .pl-ring { display: none; }
+.pl-inner .medal { animation: dcLogo 3.2s ease-in-out .2s forwards !important; }
+@keyframes dcLogo { 0% { opacity: 0; } 22%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.pl-vi { background: none; color: #F5C51B; font-weight: 800; filter: none; animation: plVI 1.6s var(--ease) 2.8s forwards; }
+@media (max-width: 640px) { .nav .medal { --s: 24px !important; } .nav .brand-text { display: none; } .hero-inner > .medal { --s: 52px !important; } }

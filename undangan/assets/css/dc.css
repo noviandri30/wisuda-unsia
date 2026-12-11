@@ -1,0 +1,33 @@
+
+/* =====  Design Manual Wisuda ke-6: Digital Constellation  ===== */
+h1, h2, h3, h4, em, blockquote, .gold-text, .hero-word, .big { font-style: normal !important; }
+/* Logo resmi: bidang putih tenang, tanpa glow, bayangan, outline, orbit, atau efek apa pun */
+.medal, .medal-lg, .medal-xl, .medal-pl, .brand:hover .medal {
+  width: auto !important; height: auto !important; display: inline-block; flex-shrink: 0;
+  background: #fff !important; border-radius: 10px !important; box-shadow: none !important; filter: none !important;
+  padding: calc(var(--s) * .16) calc(var(--s) * .3) !important; transform: none;
+}
+.medal-face { width: auto !important; height: var(--s) !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+.medal-face { display: block !important; line-height: 0; }
+.medal-face img { width: auto !important; height: var(--s) !important; max-width: none; mix-blend-mode: normal !important; }
+.medal-face::after, .medal-orbit { display: none !important; }
+.gold-text, .section-title em, .cta-band h2 em, .title em { animation: none !important; background: none !important; -webkit-background-clip: initial; background-clip: initial; color: #F5C51B !important; filter: none !important; }
+#dc-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#dc-sphere { position: absolute; left: 50%; top: 50%; width: min(760px, 130vw); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; opacity: .38; z-index: 0;
+  -webkit-mask-image: radial-gradient(circle, transparent 22%, #000 52%); mask-image: radial-gradient(circle, transparent 22%, #000 52%); }
+
+.medal { --s: 62px; } .hero .medal { --s: 62px; } .foot .medal, .gen-top .medal { --s: 30px; } .cover .medal { --s: 58px; }
+#dust { display: none; }
+.bg::before { display: none; }
+main, .gen { position: relative; z-index: 1; }
+.cover h1, .big { font-weight: 800 !important; text-transform: uppercase; }
+.cover h1 { font-size: clamp(2.2rem, 9vw, 3.8rem); } .big { font-size: clamp(2.4rem, 10vw, 4.4rem); }
+.title { font-weight: 700; font-size: clamp(1.7rem, 6vw, 2.4rem); }
+.tema b { font-style: normal; font-size: 1.2rem; }
+.who, .greet .name { font-weight: 700; font-size: clamp(1.5rem, 6vw, 2.1rem); }
+.btn-gold { background: #F5C51B; box-shadow: none; } .btn-gold::after { display: none; }
+.seal { background: #fff !important; }
+.seal img { padding: 0 !important; border-radius: 0 !important; background: none !important; object-fit: contain; }
+.cover-inner { isolation: isolate; }
+.sw1 { background: linear-gradient(135deg, #082B4C 50%, #18B6D2 50%); } .sw2 { background: linear-gradient(135deg, #0B5685 50%, #F5C51B 50%); } .sw3 { background: linear-gradient(135deg, #126B73 50%, #F5C51B 50%); }
+@media (max-height: 700px) { .cover .medal { --s: 44px; } }

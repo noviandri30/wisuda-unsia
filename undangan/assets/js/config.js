@@ -12,7 +12,7 @@ window.UNDANGAN = {
     jamSelesai: null,
     hadirSebelum: 30,                   // menit
     periode: "Periode I Tahun Akademik 2025/2026",
-    tema: "Empowering Digital Talents for a Sustainable Future",
+    tema: "Empowering Digital Talents for a Sustainable Tomorrow",
     subtema: "Sinergi Kampus Siber dalam Membangun SDM Unggul Menuju Indonesia Emas",
     tempat: "The Krakatau Grand Ballroom",
     alamat: "Jl. Taman Mini Indonesia Indah Pintu 1 TMII, Ceger, Cipayung, Jakarta",

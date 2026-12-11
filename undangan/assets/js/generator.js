@@ -5,7 +5,7 @@
   const { esc, clean } = U;
   const base = new URL("index.html", location.href).href;
   let type = "VIP";
-  const NAMES = ["Navy Royale", "Emerald Mahkota", "Burgundy Prestise"];
+  const NAMES = ["Navy Constellation", "UNSIA Blue Orbit", "Teal Horizon"];
   $("#themes").innerHTML = NAMES.map((n, i) => `<label><input type="radio" name="tema" value="${i + 1}" ${i ? "" : "checked"}><span><i class="sw sw${i + 1}"></i>${n}</span></label>`).join("");
   const tema = () => document.querySelector('input[name="tema"]:checked').value;
   $("#themes").addEventListener("change", () => { document.documentElement.dataset.tema = tema(); });
