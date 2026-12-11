@@ -31,3 +31,19 @@ main, .gen { position: relative; z-index: 1; }
 .cover-inner { isolation: isolate; }
 .sw1 { background: linear-gradient(135deg, #082B4C 50%, #18B6D2 50%); } .sw2 { background: linear-gradient(135deg, #0B5685 50%, #F5C51B 50%); } .sw3 { background: linear-gradient(135deg, #126B73 50%, #F5C51B 50%); }
 @media (max-height: 700px) { .cover .medal { --s: 44px; } }
+
+/* =====  Lapisan kemewahan  ===== */
+:root { --champagne: linear-gradient(180deg, #FFF6CF 0%, #F9D75A 45%, #F5C51B 65%, #D9A90C 100%); }
+.cover-frame { border-color: rgba(245, 197, 27, .45); }
+.cover-frame::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(245, 197, 27, .18); }
+.c { width: 54px; height: 54px; border-color: #F5C51B; }
+.cover h1, .big, .title em { background: var(--champagne) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; letter-spacing: .04em; }
+.eyebrow { letter-spacing: .5em; }
+.to-box { border-block: 1px solid rgba(245, 197, 27, .5); position: relative; }
+.to-box::before, .to-box::after { content: ""; position: absolute; left: 50%; width: 8px; height: 8px; margin-left: -4px; background: #F5C51B; transform: rotate(45deg); }
+.to-box::before { top: -4.5px; } .to-box::after { bottom: -4.5px; }
+.card, .flow li, .person, .wishes li, .akom { background: linear-gradient(165deg, rgba(255, 255, 255, .08), rgba(4, 26, 48, .5)); border-color: rgba(245, 197, 27, .24); box-shadow: 0 30px 60px -38px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 226, 122, .22); }
+.d-ico { border-radius: 50%; background: transparent; border-color: rgba(245, 197, 27, .45); }
+.btn { letter-spacing: .06em; }
+.btn-gold { background: linear-gradient(180deg, #FFE48A, #F5C51B 55%, #DDAE0E); box-shadow: 0 14px 30px -16px rgba(245, 197, 27, .75), inset 0 1px 0 rgba(255, 255, 255, .6); }
+@media (max-width: 560px) { .c { width: 36px; height: 36px; } .eyebrow { letter-spacing: .3em; } }
