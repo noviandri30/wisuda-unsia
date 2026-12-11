@@ -88,3 +88,8 @@ body { background: radial-gradient(ellipse 120% 70% at 50% 0%, #0B3A63 0%, #082B
 .pl-bar { width: 220px; background: rgba(245, 197, 27, .18); }
 .pl-bar span { background: linear-gradient(90deg, transparent, #F5C51B, #FFF6CF); }
 @media (max-width: 640px) { .hero-frame { display: block; inset: 10px; } .corner { width: 34px; height: 34px; } .hero-pre { letter-spacing: .3em; } .hero-sub { letter-spacing: .4em; } .eyebrow { letter-spacing: .26em; } .eyebrow::before, .eyebrow::after { width: 26px; } }
+
+/* Logo versi putih untuk latar gelap: tanpa bidang latar */
+.medal, .medal-lg, .medal-xl, .medal-pl, .brand:hover .medal { background: transparent !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.pl-inner .medal { --s: 92px; border-radius: 0 !important; }
+.pl-inner .medal-face img { height: 86px !important; }

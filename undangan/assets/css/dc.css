@@ -47,3 +47,6 @@ main, .gen { position: relative; z-index: 1; }
 .btn { letter-spacing: .06em; }
 .btn-gold { background: linear-gradient(180deg, #FFE48A, #F5C51B 55%, #DDAE0E); box-shadow: 0 14px 30px -16px rgba(245, 197, 27, .75), inset 0 1px 0 rgba(255, 255, 255, .6); }
 @media (max-width: 560px) { .c { width: 36px; height: 36px; } .eyebrow { letter-spacing: .3em; } }
+
+/* Logo versi putih untuk latar gelap: tanpa bidang latar */
+.medal, .medal-lg, .medal-xl, .medal-pl, .brand:hover .medal { background: transparent !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
