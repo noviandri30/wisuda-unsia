@@ -10,8 +10,7 @@ window.WISUDA = {
     nama: "Wisuda ke-6 Universitas Siber Asia",
     tanggal: "2027-01-23",            // format YYYY-MM-DD
     hariTanggal: "Sabtu, 23 Januari 2027",
-    jamMulai: "08:00",                // WIB — null = menyusul
-    hadirSebelum: 30,                 // menit; diharapkan hadir maks. sekian menit sebelumnya
+    jamMulai: "07:00",                // WIB — null = menyusul
     periode: "Periode I Tahun Akademik 2025/2026",
     tema: "Empowering Digital Talents for a Sustainable Tomorrow",
     subtema: "Sinergi Kampus Siber dalam Membangun SDM Unggul Menuju Indonesia Emas",
@@ -98,7 +97,7 @@ window.WISUDA = {
     { ikon: "users",     label: "Siaran untuk Keluarga & Kerabat", isi: null }
   ],
 
-  /* Susunan acara (sementara) — isi `waktu` jika sudah pasti, contoh "08.00" */
+  /* Susunan acara (sementara) — isi `waktu` jika sudah pasti, contoh "07.00" */
   rundown: [
     { waktu: null, judul: "Registrasi Wisudawan & Tamu",     ket: "Daftar ulang kehadiran wisudawan onsite beserta pendamping." },
     { waktu: null, judul: "Prosesi Masuk Senat Universitas", ket: "Iring-iringan Rektor dan Senat Universitas memasuki ballroom." },

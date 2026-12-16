@@ -8,9 +8,8 @@ window.UNDANGAN = {
     nama: "Wisuda ke-6 Universitas Siber Asia",
     tanggal: "2027-01-23",              // YYYY-MM-DD
     hariTanggal: "Sabtu, 23 Januari 2027",
-    jamMulai: "08:00",                  // WIB
+    jamMulai: "07:00",                  // WIB
     jamSelesai: null,
-    hadirSebelum: 30,                   // menit
     periode: "Periode I Tahun Akademik 2025/2026",
     tema: "Empowering Digital Talents for a Sustainable Tomorrow",
     subtema: "Sinergi Kampus Siber dalam Membangun SDM Unggul Menuju Indonesia Emas",
@@ -21,11 +20,19 @@ window.UNDANGAN = {
     pelaksanaan: "Onsite dan Online"
   },
   pusatInformasi: "../index.html",
+  /* Konfirmasi kehadiran (RSVP): batas akhir & narahubung. wa: "62812..." bila sudah ada */
+  rsvp: {
+    batas: "8 Januari 2027",
+    kontak: [
+      { nama: "Desnita", wa: null },
+      { nama: "Bu Adinda", wa: null }
+    ]
+  },
   waPanitia: null,                      // format 62812xxxxxxx
   linkOnline: null,
-  /* Rincian upacara: { waktu: "08.00", judul: "...", ket: "..." } */
+  /* Rangkaian acara: { waktu: "07.00", judul: "...", ket: "..." } */
   upacara: [
-    { waktu: "08.00", judul: "Pembukaan Upacara Wisuda", ket: "Waktu mulai acara. Susunan lengkap menyusul." },
+    { waktu: "07.00", judul: "Pembukaan Upacara Wisuda", ket: "Waktu mulai acara. Susunan lengkap menyusul." },
     { waktu: null, judul: "Prosesi Senat Universitas", ket: "" },
     { waktu: null, judul: "Pengukuhan Wisudawan", ket: "" },
     { waktu: null, judul: "Penutupan & Dokumentasi", ket: "" }

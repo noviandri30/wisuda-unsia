@@ -54,3 +54,9 @@ main, .gen { position: relative; z-index: 1; }
 /* Undangan mahasiswa: tanpa Buku Tamu & RSVP */
 html.is-mhs #rsvp > .eyebrow, html.is-mhs #rsvp > .title, html.is-mhs #rsvpForm, html.is-mhs #wishes, html.is-mhs .dock a[href="#rsvp"] { display: none !important; }
 html.is-mhs .dock { grid-template-columns: repeat(4, 1fr); }
+
+/* Batas akhir & narahubung RSVP */
+.rsvp-info { margin-bottom: 18px; text-align: center; }
+.rsvp-info p { margin: 0; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.rsvp-info p b { display: block; margin: 4px 0 14px; font-family: var(--f-display); font-size: 1.45rem; letter-spacing: 0; text-transform: none; color: #FFE27A; }
+.rsvp-orang { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }

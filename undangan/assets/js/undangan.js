@@ -131,7 +131,6 @@
   const jam = A.jamMulai ? `${A.jamMulai.replace(":", ".")}${A.jamSelesai ? "–" + A.jamSelesai.replace(":", ".") + " WIB" : " WIB – selesai"}` : null;
   $("#dTanggal").innerHTML = aktif ? esc(A.hariTanggal) : soon();
   $("#dJam").innerHTML = aktif && jam ? esc(jam) : soon();
-  $("#dJamSm").textContent = aktif && A.hadirSebelum ? `Diharapkan hadir maksimal ${A.hadirSebelum} menit sebelumnya` : "";
   $("#dMode").textContent = A.pelaksanaan;
   const online = U.safeUrl(C.linkOnline);
   $("#dModeSm").innerHTML = online ? `<a href="${esc(online)}" target="_blank" rel="noopener">Buka siaran langsung</a>` : "Tautan siaran " + soon();
@@ -180,6 +179,15 @@
   };
   draw();
   $("#rNama").value = to;
+  if (!isMhs && C.rsvp) {
+    const box = $("#rsvpInfo");
+    const orang = (key === "vip" || key === "vvip" ? C.rsvp.kontak || [] : []).map((k) => {
+      const w = U.wa(k.wa);
+      return w ? `<a class="btn btn-ghost" href="https://wa.me/${w}" target="_blank" rel="noopener">${icon("chat")}${esc(k.nama)}</a>` : `<span class="pill">${esc(k.nama)}</span>`;
+    }).join("");
+    box.innerHTML = `${C.rsvp.batas ? `<p>Batas akhir konfirmasi<b>${esc(C.rsvp.batas)}</b></p>` : ""}${orang ? `<p>Narahubung RSVP</p><div class="rsvp-orang">${orang}</div>` : ""}`;
+    box.hidden = !box.innerHTML;
+  }
   const waTujuan = isMhs ? waMhs : U.wa(C.waPanitia);
   $("#rsvpNote").textContent = waTujuan
     ? `Konfirmasi dikirim lewat WhatsApp ke ${isMhs ? from : "panitia"}.`
