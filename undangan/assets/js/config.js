@@ -17,7 +17,7 @@ window.UNDANGAN = {
     alamat: "Jl. Taman Mini Indonesia Indah Pintu 1 TMII, Ceger, Cipayung, Jakarta",
     peta: "https://maps.app.goo.gl/m9fvFqg7Jd1LRZiu5",
     petaEmbed: "https://maps.google.com/maps?q=The%20Krakatau%20Grand%20Ballroom%20TMII&z=16&output=embed",
-    pelaksanaan: "Onsite (Pagi) dan Online (Siang)"
+    pelaksanaan: "Onsite dan Online"
   },
   pusatInformasi: "../index.html",
   /* Konfirmasi kehadiran (RSVP): batas akhir & narahubung. wa: "62812..." bila sudah ada */

@@ -19,7 +19,7 @@ window.WISUDA = {
     alamat: "Jl. Taman Mini Indonesia Indah Pintu 1 TMII, Ceger, Cipayung, Jakarta",
     kataKunciPeta: "The Krakatau Grand Ballroom TMII",
     petaUrl: "https://maps.app.goo.gl/m9fvFqg7Jd1LRZiu5",
-    pelaksanaan: "Onsite (Pagi) dan Online (Siang)"
+    pelaksanaan: "Onsite dan Online"
   },
 
   /* Siaran langsung (untuk peserta online & keluarga) */
