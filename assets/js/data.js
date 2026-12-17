@@ -103,6 +103,7 @@ window.WISUDA = {
     { waktu: null, judul: "Doa dan Laporan Ketua Wisuda" },
     { waktu: null, judul: "Pidato Rektor" },
     { waktu: null, judul: "Sambutan Ketua YMIK" },
+    { waktu: null, judul: "Sambutan Kepala LLDIKTI Wilayah III" },
     { waktu: null, judul: "Pembekalan Wisudawan/wati" },
     { waktu: null, judul: "Pelantikan Wisudawan/wati" },
     { waktu: null, judul: "Penutupan" }

@@ -16,22 +16,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/undangan.css?v=20261217e">
-  <link rel="stylesheet" href="assets/css/dc.css?v=20261217e">
+  <link rel="stylesheet" href="assets/css/undangan.css?v=20261217f">
+  <link rel="stylesheet" href="assets/css/dc.css?v=20261217f">
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
   <canvas id="dust" aria-hidden="true"></canvas>
-
-  <!-- Pemilih tema -->
-  <div class="themer" id="themer">
-    <button type="button" class="themer-btn" id="themerBtn" aria-expanded="false" aria-controls="themerMenu" aria-label="Ganti tema"><span data-i="palette"></span></button>
-    <div class="themer-menu" id="themerMenu" role="menu">
-      <button type="button" role="menuitemradio" data-t="1"><i class="sw sw1"></i><span><b>Navy Constellation</b><small>Gerbang terbuka</small></span></button>
-      <button type="button" role="menuitemradio" data-t="2"><i class="sw sw2"></i><span><b>UNSIA Blue Orbit</b><small>Amplop bersegel</small></span></button>
-      <button type="button" role="menuitemradio" data-t="3"><i class="sw sw3"></i><span><b>Teal Horizon</b><small>Tirai panggung</small></span></button>
-    </div>
-  </div>
 
   <!-- Sampul -->
   <section class="cover" id="cover" aria-label="Sampul undangan">
@@ -108,19 +98,6 @@
         <p class="addr rv" id="lAddr"></p>
         <div class="map rv"><iframe id="mapFrame" title="Peta lokasi acara" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
         <div class="actions center-a rv"><a class="btn btn-gold" id="mapBtn" href="#" target="_blank" rel="noopener"><span data-i="nav"></span>Buka di Google Maps</a></div>
-        <div class="pass rv" id="passBlock">
-          <div class="pass-in">
-            <div class="pass-top"><span class="t">Tiket Kehadiran</span><span class="pill" id="pType"></span></div>
-            <div class="pass-body">
-              <div class="qr" id="qr"></div>
-              <dl>
-                <div><dt>Nama</dt><dd id="pName"></dd></div>
-                <div><dt id="pKodeLabel">Kode</dt><dd id="pKode"></dd></div>
-                <div><dt>Periode</dt><dd id="pPer"></dd></div>
-              </dl>
-            </div>
-          </div>
-        </div>
       </section>
 
       <section class="sec" id="rsvp">
@@ -162,11 +139,10 @@
     <a href="#rsvp"><span data-i="chat"></span><b>RSVP</b></a>
   </nav>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script src="assets/js/config.js?v=20261217e"></script>
-  <script src="assets/js/common.js?v=20261217e"></script>
-  <script src="assets/js/undangan.js?v=20261217e"></script>
-  <script src="../switch/switch.js?v=20261217e"></script>
+  <script src="assets/js/config.js?v=20261217f"></script>
+  <script src="assets/js/common.js?v=20261217f"></script>
+  <script src="assets/js/undangan.js?v=20261217f"></script>
+  <script src="../switch/switch.js?v=20261217f"></script>
   <script src="../switch/constellation.js"></script>
 </body>
 </html>

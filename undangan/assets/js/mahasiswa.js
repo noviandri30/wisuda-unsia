@@ -7,10 +7,6 @@
   const base = new URL("index.html", location.href).href;
   const periode = C.periodeAktif;
   const KEY = "unsia_gen_mhs";
-  const NAMES = ["Navy Constellation", "UNSIA Blue Orbit", "Teal Horizon"];
-  $("#themes").innerHTML = NAMES.map((n, i) => `<label><input type="radio" name="tema" value="${i + 1}" ${i ? "" : "checked"}><span><i class="sw sw${i + 1}"></i>${n}</span></label>`).join("");
-  const tema = () => document.querySelector('input[name="tema"]:checked').value;
-  $("#themes").addEventListener("change", () => { document.documentElement.dataset.tema = tema(); });
   $("#mProdi").innerHTML = '<option value="">— Pilih Program Studi —</option>' + C.programStudi.map((p) => `<option>${esc(p)}</option>`).join("");
   $("#mNote").textContent = C.catatanMahasiswa;
   const pi = U.safeUrl(C.pusatInformasi);
@@ -37,7 +33,7 @@
     bad.forEach(([s, b]) => $(s).closest(".field").classList.toggle("bad", b));
     const first = bad.find((x) => x[1]);
     if (first) { $(first[0]).focus(); U.toast("Lengkapi isian yang ditandai."); return; }
-    const url = base + "?" + new URLSearchParams({ to: t, from: n, prodi: p, periode, tema: tema() }).toString();
+    const url = base + "?" + new URLSearchParams({ to: t, from: n, prodi: p, periode }).toString();
     $("#mLink").value = url;
     $("#mOpen").href = url;
     $("#mResult").hidden = false;
@@ -46,7 +42,6 @@
   });
   // Perubahan isian membuat tautan lama tidak berlaku
   ["#mNama", "#mProdi", "#mTamu"].forEach((s) => $(s).addEventListener("input", () => { $("#mResult").hidden = true; }));
-  $("#themes").addEventListener("change", () => { $("#mResult").hidden = true; });
 
   $("#mCopy").addEventListener("click", async () => U.toast((await U.copy($("#mLink").value)) ? "Tautan disalin." : "Gagal menyalin."));
   $("#mSend").addEventListener("click", () => {

@@ -32,34 +32,7 @@
   if (isMhs) document.documentElement.classList.add("is-mhs");
   U.dust($("#dust"));
 
-  /* ---------- Tema ---------- */
-  const themer = $("#themer");
-  const KEY = "unsia_undangan_tema";
-  const setTema = (t) => {
-    document.documentElement.dataset.tema = t;
-    $$("#themerMenu button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.t === t)));
-    const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
-    const meta = $('meta[name="theme-color"]');
-    if (meta && bg) meta.content = bg;
-  };
-  let saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (_) { /* abaikan */ }
-  const fromUrl = q.get("tema");
-  setTema(["1", "2", "3"].includes(fromUrl) ? fromUrl : ["1", "2", "3"].includes(saved) ? saved : "1");
-  $("#themerBtn").addEventListener("click", (e) => {
-    e.stopPropagation();
-    $("#themerBtn").setAttribute("aria-expanded", String(themer.classList.toggle("is-open")));
-  });
-  $("#themerMenu").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-t]");
-    if (!b) return;
-    setTema(b.dataset.t);
-    try { localStorage.setItem(KEY, b.dataset.t); } catch (_) { /* abaikan */ }
-    themer.classList.remove("is-open");
-    // tampilkan lagi sampul agar animasi pembuka tema baru bisa dicoba
-    if ($("#cover").hidden) showCover();
-  });
-  document.addEventListener("click", (e) => { if (!themer.contains(e.target)) themer.classList.remove("is-open"); });
+  document.documentElement.dataset.tema = "1"; // satu tema tetap (palet warna dinonaktifkan)
 
   /* ---------- Sampul ---------- */
   const cover = $("#cover");
@@ -158,17 +131,6 @@
   $("#lAddr").textContent = A.alamat;
   $("#mapFrame").src = A.petaEmbed;
   $("#mapBtn").href = A.peta;
-
-  // Tiket QR hanya untuk undangan formal (tamu mahasiswa menyaksikan di area streaming)
-  if (isMhs) $("#passBlock").hidden = true;
-  else {
-    $("#pType").textContent = J.label;
-    $("#pName").textContent = nama;
-    $("#pKode").textContent = kode || "—";
-    $("#pPer").textContent = "Wisuda " + roman;
-    const svg = U.qr(`UNSIA-W${periode}|${key}|${kode || "-"}|${nama}`, 4);
-    if (svg) $("#qr").innerHTML = svg; else $("#qr").textContent = "QR tidak dapat dimuat";
-  }
 
   /* ---------- Buku tamu & RSVP ---------- */
   const STORE = `unsia_rsvp_${periode}_${isMhs ? from : "panitia"}`;

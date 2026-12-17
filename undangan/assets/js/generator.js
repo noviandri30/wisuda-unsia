@@ -5,15 +5,11 @@
   const { esc, clean } = U;
   const base = new URL("index.html", location.href).href;
   let type = "VIP";
-  const NAMES = ["Navy Constellation", "UNSIA Blue Orbit", "Teal Horizon"];
-  $("#themes").innerHTML = NAMES.map((n, i) => `<label><input type="radio" name="tema" value="${i + 1}" ${i ? "" : "checked"}><span><i class="sw sw${i + 1}"></i>${n}</span></label>`).join("");
-  const tema = () => document.querySelector('input[name="tema"]:checked').value;
-  $("#themes").addEventListener("change", () => { document.documentElement.dataset.tema = tema(); });
   const periode = () => String(Math.max(1, Math.min(12, parseInt($("#periode").value, 10) || +window.UNDANGAN.periodeAktif)));
   const normType = (t) => { const v = String(t || "").trim().toUpperCase(); return v === "VVIP" || v === "VIP" ? v : v ? "Undangan" : type; };
 
   function link(o) {
-    const p = new URLSearchParams({ to: o.n, type: o.t, periode: periode(), tema: tema() });
+    const p = new URLSearchParams({ to: o.n, type: o.t, periode: periode() });
     if (o.k) p.set("k", o.k);
     return base + "?" + p.toString();
   }
