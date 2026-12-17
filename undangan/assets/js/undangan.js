@@ -147,9 +147,8 @@
 
   const cal = U.calendar(A, `${A.nama}\nUndangan untuk: ${nama} (${J.label})`);
   $("#calGoogle").href = cal.google;
-  $("#calIcs").addEventListener("click", () => { U.download("wisuda-unsia.ics", cal.ics, "text/calendar;charset=utf-8"); U.toast("File kalender diunduh."); });
 
-  $("#flow").innerHTML = (C.upacara || []).map((u) => `<li class="rv"><time>${u.waktu ? esc(u.waktu) + " WIB" : soon("Waktu menyusul")}</time><b>${esc(u.judul)}</b>${u.ket ? `<span class="d">${esc(u.ket)}</span>` : ""}</li>`).join("");
+  $("#flow").innerHTML = (C.upacara || []).map((u) => `<li class="rv">${u.waktu ? `<time>${esc(u.waktu)} WIB</time>` : ""}<b>${esc(u.judul)}</b>${u.ket ? `<span class="d">${esc(u.ket)}</span>` : ""}</li>`).join("");
 
   const tokoh = C.tokoh || [];
   const avatar = (t) => t && t.foto && !/^\s*(javascript|data):/i.test(t.foto) ? `<img src="${esc(t.foto)}" alt="${esc(t.nama)}">` : `<span>${icon("user")}</span>`;

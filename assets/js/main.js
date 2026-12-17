@@ -114,7 +114,7 @@
           <span class="tl-dot" aria-hidden="true">${pad(i + 1)}</span>
           <div class="reveal ${i % 2 ? "from-right" : "from-left"}">
             <div class="tl-card">
-              <span class="tl-time">${r.waktu ? icon("clock") + esc(r.waktu) + " WIB" : soon("Waktu menyusul")}</span>
+              ${r.waktu ? `<span class="tl-time">${icon("clock")}${esc(r.waktu)} WIB</span>` : ""}
               <h3>${esc(r.judul)}</h3>
               ${r.ket ? `<p>${esc(r.ket)}</p>` : ""}
             </div>
@@ -526,31 +526,6 @@
     });
     $("#calGoogle").href = `https://calendar.google.com/calendar/render?${gcal.toString()}`;
 
-    const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-    $("#calIcs").addEventListener("click", () => {
-      const lines = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Universitas Siber Asia//Wisuda ke-6//ID",
-        "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
-        `UID:wisuda-6-unsia-${ymd}@unsia.ac.id`,
-        `DTSTAMP:${utc(new Date())}`,
-        ...(timed ? [`DTSTART:${utc(START)}`, `DTEND:${utc(endTimed)}`] : [`DTSTART;VALUE=DATE:${ymd}`, `DTEND;VALUE=DATE:${nextDay}`]),
-        `SUMMARY:${icsEsc(title)}`,
-        `LOCATION:${icsEsc(loc)}`,
-        `DESCRIPTION:${icsEsc(desc)}`,
-        "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc("Besok: " + title)}`, "END:VALARM",
-        "END:VEVENT", "END:VCALENDAR"
-      ];
-      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "wisuda-ke-6-unsia.ics";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      toggle(false);
-      toast("File kalender (.ics) berhasil diunduh.", "ok");
-    });
 
     const toggle = (open) => {
       btn.setAttribute("aria-expanded", String(open));

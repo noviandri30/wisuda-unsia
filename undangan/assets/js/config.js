@@ -10,14 +10,14 @@ window.UNDANGAN = {
     hariTanggal: "Sabtu, 23 Januari 2027",
     jamMulai: "07:00",                  // WIB
     jamSelesai: null,
-    periode: "Periode I Tahun Akademik 2025/2026",
-    tema: "Empowering Digital Talents for a Sustainable Tomorrow",
+    periode: "Periode II Tahun Akademik 2025/2026",
+    tema: "Empowering Digital Talents for a Sustainable Future",
     subtema: "Sinergi Kampus Siber dalam Membangun SDM Unggul Menuju Indonesia Emas",
     tempat: "The Krakatau Grand Ballroom",
     alamat: "Jl. Taman Mini Indonesia Indah Pintu 1 TMII, Ceger, Cipayung, Jakarta",
     peta: "https://maps.app.goo.gl/m9fvFqg7Jd1LRZiu5",
     petaEmbed: "https://maps.google.com/maps?q=The%20Krakatau%20Grand%20Ballroom%20TMII&z=16&output=embed",
-    pelaksanaan: "Onsite dan Online"
+    pelaksanaan: "Onsite (Pagi) dan Online (Siang)"
   },
   pusatInformasi: "../index.html",
   /* Konfirmasi kehadiran (RSVP): batas akhir & narahubung. wa: "62812..." bila sudah ada */
@@ -30,12 +30,15 @@ window.UNDANGAN = {
   },
   waPanitia: null,                      // format 62812xxxxxxx
   linkOnline: null,
-  /* Rangkaian acara: { waktu: "07.00", judul: "...", ket: "..." } */
+  /* Rangkaian acara (sesuai undangan cetak): { waktu: "07.00", judul: "..." } — isi waktu hanya jika sudah resmi */
   upacara: [
-    { waktu: "07.00", judul: "Pembukaan Upacara Wisuda", ket: "Waktu mulai acara. Susunan lengkap menyusul." },
-    { waktu: null, judul: "Prosesi Senat Universitas", ket: "" },
-    { waktu: null, judul: "Pengukuhan Wisudawan", ket: "" },
-    { waktu: null, judul: "Penutupan & Dokumentasi", ket: "" }
+    { waktu: null, judul: "Pembukaan" },
+    { waktu: null, judul: "Doa dan Laporan Ketua Wisuda" },
+    { waktu: null, judul: "Pidato Rektor" },
+    { waktu: null, judul: "Sambutan Ketua YMIK" },
+    { waktu: null, judul: "Pembekalan Wisudawan/wati" },
+    { waktu: null, judul: "Pelantikan Wisudawan/wati" },
+    { waktu: null, judul: "Penutupan" }
   ],
   /* Narasumber/tokoh: { nama, jabatan, foto: "assets/tokoh/nama.jpg" | null } */
   tokoh: [],

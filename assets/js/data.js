@@ -11,15 +11,15 @@ window.WISUDA = {
     tanggal: "2027-01-23",            // format YYYY-MM-DD
     hariTanggal: "Sabtu, 23 Januari 2027",
     jamMulai: "07:00",                // WIB — null = menyusul
-    periode: "Periode I Tahun Akademik 2025/2026",
-    tema: "Empowering Digital Talents for a Sustainable Tomorrow",
+    periode: "Periode II Tahun Akademik 2025/2026",
+    tema: "Empowering Digital Talents for a Sustainable Future",
     subtema: "Sinergi Kampus Siber dalam Membangun SDM Unggul Menuju Indonesia Emas",
     jamSelesai: null,                 // contoh: "13:00"  (WIB)
     tempat: "The Krakatau Grand Ballroom",
     alamat: "Jl. Taman Mini Indonesia Indah Pintu 1 TMII, Ceger, Cipayung, Jakarta",
     kataKunciPeta: "The Krakatau Grand Ballroom TMII",
     petaUrl: "https://maps.app.goo.gl/m9fvFqg7Jd1LRZiu5",
-    pelaksanaan: "Onsite dan Online"
+    pelaksanaan: "Onsite (Pagi) dan Online (Siang)"
   },
 
   /* Siaran langsung (untuk peserta online & keluarga) */
@@ -97,16 +97,15 @@ window.WISUDA = {
     { ikon: "users",     label: "Siaran untuk Keluarga & Kerabat", isi: null }
   ],
 
-  /* Susunan acara (sementara) — isi `waktu` jika sudah pasti, contoh "07.00" */
+  /* Rangkaian acara (sesuai undangan cetak) — isi `waktu` hanya jika jamnya sudah resmi */
   rundown: [
-    { waktu: null, judul: "Registrasi Wisudawan & Tamu",     ket: "Daftar ulang kehadiran wisudawan onsite beserta pendamping." },
-    { waktu: null, judul: "Prosesi Masuk Senat Universitas", ket: "Iring-iringan Rektor dan Senat Universitas memasuki ballroom." },
-    { waktu: null, judul: "Pembukaan Sidang Terbuka Senat",  ket: "Sidang dibuka secara resmi, dilanjutkan menyanyikan lagu Indonesia Raya." },
-    { waktu: null, judul: "Laporan & Sambutan Rektor",       ket: "Laporan akademik serta pesan Rektor untuk para wisudawan." },
-    { waktu: null, judul: "Orasi Ilmiah",                    ket: "Pidato ilmiah sebagai bekal wisudawan memasuki dunia profesional." },
-    { waktu: null, judul: "Prosesi Pengukuhan Wisudawan",    ket: "Pemindahan tali toga dan penyerahan ijazah secara simbolis." },
-    { waktu: null, judul: "Penghargaan Wisudawan Terbaik",   ket: "Apresiasi bagi wisudawan dengan capaian akademik terbaik." },
-    { waktu: null, judul: "Penutupan & Sesi Dokumentasi",    ket: "Sidang ditutup, dilanjutkan foto bersama keluarga dan kerabat." }
+    { waktu: null, judul: "Pembukaan" },
+    { waktu: null, judul: "Doa dan Laporan Ketua Wisuda" },
+    { waktu: null, judul: "Pidato Rektor" },
+    { waktu: null, judul: "Sambutan Ketua YMIK" },
+    { waktu: null, judul: "Pembekalan Wisudawan/wati" },
+    { waktu: null, judul: "Pelantikan Wisudawan/wati" },
+    { waktu: null, judul: "Penutupan" }
   ],
 
   /* Lokasi — informasi tambahan */
