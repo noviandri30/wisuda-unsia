@@ -160,11 +160,17 @@
     if (!n) { U.toast("Mohon isi nama Anda."); return; }
     const h = e.target.elements.hadir.value;
     const p = clean($("#rPesan").value, 220);
-    try { localStorage.setItem(STORE, JSON.stringify([{ n, h, p }, ...load()].slice(0, 20))); } catch (_) { /* abaikan */ }
+    const wa = U.wa($("#rWa").value);
+    const plat = clean($("#rPlat").value, 12).toUpperCase().replace(/[^A-Z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+    const perluWa = h !== "Tidak hadir";
+    $("#rWa").closest(".field").classList.toggle("bad", perluWa && !wa);
+    if (perluWa && !wa) { U.toast("Mohon isi nomor WhatsApp aktif yang valid."); $("#rWa").focus(); return; }
+    try { localStorage.setItem(STORE, JSON.stringify([{ n, h, p, w: wa, k: plat }, ...load()].slice(0, 20))); } catch (_) { /* abaikan */ }
     draw();
     $("#rPesan").value = "";
+    $("#rPlat").value = "";
     if (waTujuan) {
-      const msg = `Konfirmasi kehadiran Wisuda ${roman} UNSIA\nNama: ${n}\nJenis tamu: ${J.label}\nKehadiran: ${h}${p ? "\nUcapan: " + p : ""}`;
+      const msg = `Konfirmasi kehadiran Wisuda ${roman} UNSIA\nNama: ${n}\nJenis tamu: ${J.label}\nKehadiran: ${h}${wa ? "\nWhatsApp: +" + wa : ""}${plat ? "\nNopol kendaraan: " + plat : ""}${p ? "\nUcapan: " + p : ""}`;
       window.open(`https://wa.me/${waTujuan}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
     U.toast("Terima kasih atas konfirmasi Anda.");

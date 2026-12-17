@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/undangan.css?v=20261217f">
-  <link rel="stylesheet" href="assets/css/dc.css?v=20261217f">
+  <link rel="stylesheet" href="assets/css/undangan.css?v=20261217g">
+  <link rel="stylesheet" href="assets/css/dc.css?v=20261217g">
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
@@ -106,6 +106,8 @@
         <div class="card rsvp-info rv" id="rsvpInfo" hidden></div>
         <form class="card form rv" id="rsvpForm" novalidate>
           <div class="field"><label for="rNama">Nama</label><input id="rNama" maxlength="60" required></div>
+          <div class="field"><label for="rWa">Nomor WhatsApp aktif</label><input id="rWa" type="tel" inputmode="tel" maxlength="18" autocomplete="tel" placeholder="Contoh: 081234567890"></div>
+          <div class="field"><label for="rPlat">Nomor polisi kendaraan</label><input id="rPlat" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="Contoh: B 1234 XYZ"><span class="hint" style="text-align:left">Kosongkan jika tidak membawa kendaraan.</span></div>
           <div class="field"><span class="lbl">Kehadiran</span>
             <div class="choice" role="radiogroup" aria-label="Kehadiran">
               <label><input type="radio" name="hadir" value="Hadir" checked><span>Hadir</span></label>
@@ -139,10 +141,10 @@
     <a href="#rsvp"><span data-i="chat"></span><b>RSVP</b></a>
   </nav>
 
-  <script src="assets/js/config.js?v=20261217f"></script>
-  <script src="assets/js/common.js?v=20261217f"></script>
-  <script src="assets/js/undangan.js?v=20261217f"></script>
-  <script src="../switch/switch.js?v=20261217f"></script>
+  <script src="assets/js/config.js?v=20261217g"></script>
+  <script src="assets/js/common.js?v=20261217g"></script>
+  <script src="assets/js/undangan.js?v=20261217g"></script>
+  <script src="../switch/switch.js?v=20261217g"></script>
   <script src="../switch/constellation.js"></script>
 </body>
 </html>
