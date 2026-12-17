@@ -1,0 +1,3 @@
+# Hosting Apache (mis. Hostinger): index.html sebagai halaman awal, tanpa daftar folder
+DirectoryIndex index.html
+Options -Indexes
