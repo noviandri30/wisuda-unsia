@@ -24,8 +24,8 @@ window.UNDANGAN = {
   rsvp: {
     batas: "8 Januari 2027",
     kontak: [
-      { nama: "Desnita", wa: null },
-      { nama: "Bu Adinda", wa: null }
+      { nama: "Desnita", wa: "6281110017512" },
+      { nama: "Bu Adinda", wa: "6281284252414" }
     ]
   },
   waPanitia: null,                      // format 62812xxxxxxx
