@@ -174,7 +174,7 @@
   const STORE = `unsia_rsvp_${periode}_${isMhs ? from : "panitia"}`;
   const load = () => { try { const v = JSON.parse(localStorage.getItem(STORE) || "[]"); return Array.isArray(v) ? v : []; } catch (_) { return []; } };
   const draw = () => {
-    $("#wishes").innerHTML = load().map((w) => `<li><b>${esc(w.n)}</b><small>${esc(w.h)}${w.a ? " · " + esc(w.a) : ""}</small>${w.p ? `<p>“${esc(w.p)}”</p>` : ""}</li>`).join("");
+    $("#wishes").innerHTML = load().map((w) => `<li><b>${esc(w.n)}</b><small>${esc(w.h)}</small>${w.p ? `<p>“${esc(w.p)}”</p>` : ""}</li>`).join("");
   };
   draw();
   $("#rNama").value = to;
@@ -191,21 +191,6 @@
   $("#rsvpNote").textContent = waTujuan
     ? `Konfirmasi dikirim lewat WhatsApp ke ${isMhs ? from : "panitia"}.`
     : "Nomor WhatsApp tujuan belum tersedia; konfirmasi hanya tersimpan di perangkat ini.";
-  // Akomodasi: hanya untuk tamu VVIP
-  const isVvip = key === "vvip";
-  const jmlInap = () => Math.max(1, Math.min(10, parseInt($("#inapJml").value, 10) || 1));
-  const perluInap = () => isVvip && $("#rsvpForm").elements.inap.value === "Ya" && $("#rsvpForm").elements.hadir.value !== "Tidak hadir";
-  const syncInap = () => {
-    $("#akomBox").hidden = !isVvip || $("#rsvpForm").elements.hadir.value === "Tidak hadir";
-    $("#inapJmlBox").hidden = $("#rsvpForm").elements.inap.value !== "Ya";
-  };
-  $("#rsvpForm").addEventListener("change", syncInap);
-  $("#inapJml").addEventListener("change", () => { $("#inapJml").value = jmlInap(); });
-  $("#inapJmlBox").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-step]");
-    if (b) $("#inapJml").value = Math.max(1, Math.min(10, jmlInap() + Number(b.dataset.step)));
-  });
-  syncInap();
   $("#rsvpForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const n = clean($("#rNama").value, 60);
@@ -213,12 +198,11 @@
     if (!n) { U.toast("Mohon isi nama Anda."); return; }
     const h = e.target.elements.hadir.value;
     const p = clean($("#rPesan").value, 220);
-    const inap = !isVvip || h === "Tidak hadir" ? "" : perluInap() ? `Penginapan untuk ${jmlInap()} orang` : "Tanpa penginapan";
-    try { localStorage.setItem(STORE, JSON.stringify([{ n, h, p, a: inap }, ...load()].slice(0, 20))); } catch (_) { /* abaikan */ }
+    try { localStorage.setItem(STORE, JSON.stringify([{ n, h, p }, ...load()].slice(0, 20))); } catch (_) { /* abaikan */ }
     draw();
     $("#rPesan").value = "";
     if (waTujuan) {
-      const msg = `Konfirmasi kehadiran Wisuda ${roman} UNSIA\nNama: ${n}\nJenis tamu: ${J.label}\nKehadiran: ${h}${inap ? "\nAkomodasi: " + inap : ""}${p ? "\nUcapan: " + p : ""}`;
+      const msg = `Konfirmasi kehadiran Wisuda ${roman} UNSIA\nNama: ${n}\nJenis tamu: ${J.label}\nKehadiran: ${h}${p ? "\nUcapan: " + p : ""}`;
       window.open(`https://wa.me/${waTujuan}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
     U.toast("Terima kasih atas konfirmasi Anda.");
